@@ -55,6 +55,16 @@ journalctl --user -f | grep -i kwin         # script logs / errors
 - Resizing a panel (work-area change) does not trigger a retile until the next window event.
 - No automated behaviour tests (the code needs a running KWin).
 
+## Git and Orca workflow
+
+- The main checkout (the project folder itself) stays on `main` and is only for pulling, building and installing. Do no work there.
+- Each task gets its own short-lived Orca workspace, named for the task (e.g. `fix-tray-icon`) and branched from `main`. No long-lived devel/next branches.
+- Start a new chat when the topic changes, so context stays small.
+- When done: push the branch, open a pull request into `main`, and merge once CI is green. GitHub deletes the branch on merge (auto-delete head branches is enabled).
+- After the merge: remove the workspace in Orca, then pull `main` in the main checkout.
+- Two tasks at once means two workspaces, never two agents in the same workspace.
+- Releases are tagged from `main`.
+
 ## How to work here (owner preferences)
 
 - **Communication:** concise, plain answers. Explain trade-offs only when they matter. Lead with the outcome and skip filler. When reporting work, say what was verified and what wasn't.
