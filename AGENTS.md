@@ -70,5 +70,6 @@ journalctl --user -f | grep -i kwin         # script logs / errors
 - **Communication:** concise, plain answers. Explain trade-offs only when they matter. Lead with the outcome and skip filler. When reporting work, say what was verified and what wasn't.
 - **Questions:** when something is unclear or a decision is the owner's, ask instead of guessing. Give concrete options and a recommendation.
 - **Git:** commit freely on feature branches with clear messages, and branch first if you're on `main`. **Ask before pushing**, opening PRs, touching `main`, creating or deleting releases or tags, or force-pushing. Write commit subjects a user could read, because they become release notes.
+- **No AI attribution:** never add yourself or any AI as an author or contributor. No `Co-Authored-By` trailers, "Generated with …" lines, or AI names in commits, PR descriptions, release notes, changelogs or file headers.
 - **Destructive or outward-facing actions:** confirm first. That covers deleting files or branches, rewriting history, publishing, changing CI secrets and contacting external services. Approval for one action doesn't carry over to the next.
 - **Upkeep (required on every change):** add a line to `CHANGELOG.md` for any user-visible change or fix. Update Milestones and Known open issues when they change. Keep this file short (under ~80 lines).
