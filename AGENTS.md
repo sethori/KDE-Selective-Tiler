@@ -37,7 +37,7 @@ journalctl --user -f | grep -i kwin         # script logs / errors
 
 - Versions are `MAJOR.MINOR.PATCH` and each part counts 0–9 then rolls over: `1.0.9 → 1.1.0`, `1.9.9 → 2.0.0`. The first release is `1.0.1`.
 - The version comes from git tags (`vX.Y.Z`, with `vX.Y` read as `vX.Y.0`) and is never edited by hand. Checkouts carry `0.0.0`.
-- `.github/workflows/build.yml` runs on every push and PR: tests, `node --check`, then build. **Every push to `main` is a release.** CI runs `version.py next`, stamps that version, builds, and publishes GitHub release `vX.Y.Z` with the `.kwinscript` and `SHA256SUMS`. The release notes are the commit subjects since the previous tag. Concurrency is serialized per ref.
+- `.github/workflows/build.yml` runs tests, `node --check` and a package build on every push and PR. **Every push to `main` publishes a release.** All other pushes (including `dev`) and PRs produce CI artifacts only. For releases, CI runs `version.py next`, stamps the version and publishes GitHub release `vX.Y.Z` with the `.kwinscript` and `SHA256SUMS`. Release notes use non-merge commit subjects since the previous tag. Concurrency is serialized per ref.
 
 ## Milestones
 
@@ -57,19 +57,18 @@ journalctl --user -f | grep -i kwin         # script logs / errors
 
 ## Git and Orca workflow
 
-- The main checkout (the project folder itself) stays on `main` and is only for pulling, building and installing. Do no work there.
-- Each task gets its own short-lived Orca workspace, named for the task (e.g. `fix-tray-icon`) and branched from `main`. No long-lived devel/next branches.
-- Start a new chat when the topic changes, so context stays small.
-- When done: push the branch, open a pull request into `main`, and merge once CI is green. GitHub deletes the branch on merge (auto-delete head branches is enabled).
-- After the merge: remove the workspace in Orca, then pull `main` in the main checkout.
-- Two tasks at once means two workspaces, never two agents in the same workspace.
-- Releases are tagged from `main`.
+- Keep two permanent Orca workspaces. The project folder stays on `main` for stable builds, releases and approved installs. If you start there, move to the existing `dev` workspace before editing.
+- All agents reuse `dev` for development, fixes, experiments and tests. Start a new chat when the topic changes. Never create per-task branches, workspaces or PRs.
+- Check the branch and working tree first. Coordinate overlapping edits and commits with other agents. Preserve others' changes and stage only your own work.
+- Test and commit on `dev`. When a remote exists, push to its `dev` branch. Routine fetches and normal pushes to `origin/dev` are authorized.
+- Open a `dev` → `main` PR only when Seth says he is ready to release. Wait for green CI and Seth's explicit merge instruction. Prefer a merge commit to preserve ancestry.
+- Keep both branches and workspaces after release. Fetch and fast-forward `dev` to `origin/main`, then push `dev`. If histories diverge, coordinate integration with Seth before proceeding.
 
 ## How to work here (owner preferences)
 
 - **Communication:** concise, plain answers. Explain trade-offs only when they matter. Lead with the outcome and skip filler. When reporting work, say what was verified and what wasn't.
 - **Questions:** when something is unclear or a decision is the owner's, ask instead of guessing. Give concrete options and a recommendation.
-- **Git:** commit freely on feature branches with clear messages, and branch first if you're on `main`. **Ask before pushing**, opening PRs, touching `main`, creating or deleting releases or tags, or force-pushing. Write commit subjects a user could read, because they become release notes.
+- **Git:** write commit subjects a user could read, because they become release notes. Ask before changing `main`, force-pushing or manually creating or deleting releases or tags.
 - **No AI attribution:** never add yourself or any AI as an author or contributor. No `Co-Authored-By` trailers, "Generated with …" lines, or AI names in commits, PR descriptions, release notes, changelogs or file headers.
-- **Destructive or outward-facing actions:** confirm first. That covers deleting files or branches, rewriting history, publishing, changing CI secrets and contacting external services. Approval for one action doesn't carry over to the next.
+- **Destructive or outward-facing actions:** except for routine Git operations authorized above, confirm first. That covers deleting files or branches, rewriting history, publishing, changing CI secrets and contacting external services. Approval for one action doesn't carry over to the next.
 - **Upkeep (required on every change):** add a line to `CHANGELOG.md` for any user-visible change or fix. Update Milestones and Known open issues when they change. Keep this file short (under ~80 lines).
