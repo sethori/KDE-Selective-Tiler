@@ -3,13 +3,13 @@
     "KPlugin": {
         "Authors": [
             {
-                "Name": "Custom KWin Script"
+                "Name": "Seth Littlejohn"
             }
         ],
         "Description": "Selective Krohnkite-style tiler with multi-master stack, dwindle mode, manual float toggle, and gaps.",
         "Icon": "preferences-system-windows-script-test",
         "Id": "selective-tiler",
-        "License": "GPL-3.0",
+        "License": "MIT",
         "Name": "Selective Krohnkite Tiler",
         "Version": "0.0.0"
     },
