@@ -8,7 +8,7 @@ Every push to `main` is released automatically as `vX.Y.Z` (see AGENTS.md), and
 each GitHub release lists the commits it contains. Each heading gives the date
 and the first version that included those changes.
 
-## 2026-12-31 (unreleased)
+## 2026-12-31 (from 1.0.6)
 
 ### Changed
 - Selective Tiler now uses the [MIT License](LICENSE). New packages include

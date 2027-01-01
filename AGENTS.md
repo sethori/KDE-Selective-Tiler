@@ -45,7 +45,7 @@ journalctl --user -f | grep -i kwin         # script logs / errors
 - 2026-10-17: 0.10.0, multi-master, master count shortcuts, live settings reload.
 - 2026-11-19: agent docs, automatic versioning and CI releases added, released as 1.0.1.
 - 2026-11-19: 1.0.2, exact allowlist matching, child windows skipped, maximize leaves the layout, border handling removed.
-- 2026-12-31: adopted the MIT license and included it in new script packages.
+- 2026-12-31: 1.0.6, adopted the MIT license and included it in new script packages.
 
 ## Known open issues
 
